@@ -1,3 +1,36 @@
 # Aetheris
+**Feel the atmosphere. Understand the world.**
 
-Atmospheric intelligence — a privacy-conscious weather workspace. Initial implementation in development. Outdoor model estimates are not direct local sensor readings. No official alert integration is claimed.
+An original, privacy-conscious, browser-first weather workspace. The Atmospheric Core is a procedural dimensional illustration driven by actual weather codes, not radar or satellite imagery.
+
+## Start
+Requires Node 22+ for tests. No runtime dependencies, accounts or API keys for the noncommercial Open-Meteo endpoint.
+
+    npm test
+    npm run check
+    python3 -m http.server 8080
+
+Open http://localhost:8080. HTTPS is required for browser geolocation except on localhost. Select a city or explicitly request location. No location is requested automatically.
+
+## Data and limitations
+Weather and geocoding: [Open-Meteo](https://open-meteo.com/). Air quality: CAMS via Open-Meteo. Data is modeled, not an on-device measurement. Local weather can differ. Exact indoor readings need a calibrated sensor; no sensor connection is implemented. Official warning feeds are not integrated; consult your national meteorological authority. Weather data can be delayed or unavailable. This is not an emergency service.
+
+The free hosted provider is for noncommercial use under its terms and limits; review licensing before commercial deployment. No advertising or telemetry. Selected coordinates (rounded to 2 decimal places) are transmitted to providers. Saved cities, unit/theme preferences and a single last-known forecast are stored in the browser. Clear them in Locations. No server-side database.
+
+## Architecture
+- index.html: semantic static shell
+- src/style.css: responsive visual system, CSS depth and motion
+- src/art.js: original condition-driven SVG sculpture
+- src/weather.js: provider adapters, validation, units and time formatting
+- src/app.js: presentation, location search, caching, accessibility and controls
+- sw.js: offline shell (not a live forecast)
+- tests: deterministic tests of weather logic
+- .github/workflows/pages.yml: verification, static artifact, Pages deployment
+
+No paid services or backend required for this initial release. JavaScript modules are deliberately dependency-free to keep the bundle small and maintainable; heavier 3D engines are not justified for the initial visual scene.
+
+## Pages
+In Settings → Pages select GitHub Actions. The workflow tests and uploads the static site, then deploys on main. Published URL is expected to be https://tahdaikhhui.github.io/Aetheris/ only after a successful deployment. Roll back by reverting a release commit and rerunning the workflow. All paths are relative.
+
+## Quality
+See docs/QUALITY.md. The 100/100 excellence target is a goal, not a self-certified score. Real device, accessibility, provider, visual and live release checks remain required before claiming production readiness.

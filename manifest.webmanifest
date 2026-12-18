@@ -1,0 +1,17 @@
+{
+  "name": "Aetheris — Atmospheric Intelligence",
+  "short_name": "Aetheris",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf2ef",
+  "theme_color": "#183940",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
