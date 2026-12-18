@@ -9,3 +9,6 @@ Unit tests and syntax/build checks do not establish live-provider reliability or
 
 ## Release gates
 No fabricated data; no secrets; location permission; visible data provenance and stale state; functional tests; privacy review; accessibility and performance verification; provider terms; verified deployment. No commercial launch using the noncommercial API.
+
+## V0.2 checks
+Test startup with a network result in the wrong city, selection of the Manikchhari town reference point, persistence of the explicit selection, unavailable network lookup, malformed coordinates, no GPS permission call, and source labeling. Actual WebGL shader rendering, visual inspection and live data require a browser test; syntax checks do not prove shader compilation. No claim of accuracy at the user's exact position.
