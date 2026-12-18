@@ -9,11 +9,11 @@ float cloud(vec3 p){return noise(p*3.)*.63+noise(p*7.)*.26+noise(p*15.)*.11;}
 float sphere(vec3 ro,vec3 rd,vec3 c,float r){vec3 q=ro-c;float b=dot(q,rd);float h=b*b-dot(q,q)+r*r;return h<0.?-1.:-b-sqrt(h);}
 void main(){vec3 ro=vec3(0.,0.,3.5),rd=normalize(vec3(uv*1.48,-3.5));vec3 light=normalize(vec3(-.65,.85,1.));vec3 col=vec3(0.);float alpha=0.;float r=length(uv);float h=sphere(ro,rd,vec3(0.),.93);float halo=exp(-pow((r-.64)*11.,2.))*.16;
 if(h>0.){vec3 p=ro+rd*h,n=normalize(p);float d=max(dot(n,light),0.);float rim=pow(1.-max(dot(n,-rd),0.),2.4);float sp=pow(max(dot(reflect(-light,n),-rd),0.),32.);vec3 base=mix(tone*.20,tone*.78,d);col=base+rim*vec3(.36,.43,.52)+sp*.42;alpha=.65+rim*.23;
-float c=cloud(n*1.3+vec3(t*.07,0.,0.));float band=smoothstep(.42,.61,c)*smoothstep(-.82,-.25,n.y)*smoothstep(.84,.1,n.y);
+float c=cloud(n*1.3+vec3(t*.07,0.,0.));float band=smoothstep(.42,.61,c)*smoothstep(-.82,-.25,n.y)*(1.-smoothstep(.1,.84,n.y));
 if(mode==1||mode==2||mode==3||mode==4||mode==5){float strength=mode==5?.8:1.;vec3 cc=mix(vec3(.22,.28,.38),vec3(.96,.94,.89),d);if(mode==2||mode==3)cc=mix(vec3(.12,.17,.28),vec3(.69,.74,.83),d);col=mix(col,cc,band*strength*.92);}
 if(mode==0||mode==6){vec3 sc=vec3(-.21,.13,.16);float ss=sphere(ro,rd,sc,.56);if(ss>0.){vec3 sn=normalize(ro+rd*ss-sc);float sd=max(dot(sn,light),0.);if(mode==0)col=mix(vec3(.72,.27,.06),vec3(1.,.86,.49),.35+sd*.65)+pow(max(dot(reflect(-light,sn),-rd),0.),18.)*.18;else{float crater=cloud(sn*3.3);col=mix(vec3(.30,.35,.48),vec3(.94,.94,.91),sd)*(.76+.24*crater);}alpha=1.;}}
-if(mode==2||mode==3||mode==4){vec2 q=uv*vec2(21.,15.);q.x+=floor(q.y)*.37;float drops=step(.86,fract(q.x))*step(.64,fract(q.y+t*(mode==4?.15:1.3)));float mask=smoothstep(.25,-.15,uv.y);col=mix(col,mode==4?vec3(.98):vec3(.56,.78,1.),drops*mask*.8);}
-if(mode==3){float bolt=1.-smoothstep(.012,.033,abs(uv.x-(.08+sin(uv.y*19.)*.055)));bolt*=smoothstep(.18,.06,uv.y)*smoothstep(-.52,-.35,uv.y);col=mix(col,vec3(1.,.87,.48),bolt);}
+if(mode==2||mode==3||mode==4){vec2 q=uv*vec2(21.,15.);q.x+=floor(q.y)*.37;float drops=step(.86,fract(q.x))*step(.64,fract(q.y+t*(mode==4?.15:1.3)));float mask=(1.-smoothstep(-.15,.25,uv.y));col=mix(col,mode==4?vec3(.98):vec3(.56,.78,1.),drops*mask*.8);}
+if(mode==3){float bolt=1.-smoothstep(.012,.033,abs(uv.x-(.08+sin(uv.y*19.)*.055)));bolt*=(1.-smoothstep(.06,.18,uv.y))*smoothstep(-.52,-.35,uv.y);col=mix(col,vec3(1.,.87,.48),bolt);}
 if(mode==5){float fog=smoothstep(.4,.65,noise(vec3(n*4.+vec3(t*.04,0,0))));col=mix(col,vec3(.83,.88,.88),fog*.42);}
 }
 float ring=abs(length(vec2(uv.x+uv.y*.27,uv.y*2.7))-.87);float ringa=(1.-smoothstep(.008,.018,ring))*.55;if(uv.y<.05||h<0.){col=mix(col,vec3(.91,.91,.86),ringa);alpha=max(alpha,ringa);}

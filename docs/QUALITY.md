@@ -12,3 +12,5 @@ No fabricated data; no secrets; location permission; visible data provenance and
 
 ## V0.2 checks
 Test startup with a network result in the wrong city, selection of the Manikchhari town reference point, persistence of the explicit selection, unavailable network lookup, malformed coordinates, no GPS permission call, and source labeling. Actual WebGL shader rendering, visual inspection and live data require a browser test; syntax checks do not prove shader compilation. No claim of accuracy at the user's exact position.
+
+Location-cache hardening: explicitly switching back to network area clears the previous selected-town cache. Air-quality freshness is shown separately. Shader smoothstep intervals are ordered for portability. Browser-level verification is still required.
