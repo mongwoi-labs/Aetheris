@@ -14,3 +14,5 @@ No fabricated data; no secrets; location permission; visible data provenance and
 Test startup with a network result in the wrong city, selection of the Manikchhari town reference point, persistence of the explicit selection, unavailable network lookup, malformed coordinates, no GPS permission call, and source labeling. Actual WebGL shader rendering, visual inspection and live data require a browser test; syntax checks do not prove shader compilation. No claim of accuracy at the user's exact position.
 
 Location-cache hardening: explicitly switching back to network area clears the previous selected-town cache. Air-quality freshness is shown separately. Shader smoothstep intervals are ordered for portability. Browser-level verification is still required.
+
+V0.3: validate current-field ranges, monotonic forecast times, weather-code detail, data age, display precision and grid offset. Volumetric shader uses bounded ray integration, directional lighting and shadows; actual GPU output and performance require browser evidence. Higher display precision does not establish forecast accuracy. No direct sensor or independent station comparison is claimed.
