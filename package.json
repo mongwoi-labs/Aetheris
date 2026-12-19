@@ -1,6 +1,6 @@
 {
   "name": "aetheris",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check src/app.js && node --check src/weather.js && node --check src/art.js && node --check src/locations.js && node --check src/globe.js && node --check sw.js && node --check src/precision.js && node --check src/world-search.js",
+    "check": "node --check src/app.js && node --check src/weather.js && node --check src/art.js && node --check src/locations.js && node --check src/globe.js && node --check sw.js && node --check src/precision.js && node --check src/world-search.js && node --check src/verification.js && node --check src/verification-page.js && node --check tests/observations.mjs",
     "build": "node build.mjs"
   }
 }

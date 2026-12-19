@@ -29,6 +29,9 @@ jobs:
         continue-on-error: true
         run: node tests/provider-probe.mjs
         timeout-minutes: 1
+      - name: Independent international station comparison
+        run: node tests/observations.mjs
+        timeout-minutes: 2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
