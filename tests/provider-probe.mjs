@@ -1,0 +1,3 @@
+import {forecast} from '../src/weather.js';import {ageInfo,gridDistance} from '../src/precision.js';
+const point={name:'Manikchhari town reference',latitude:22.84733,longitude:91.83714};
+try{const d=await forecast(point);const age=ageInfo(d.current.time,Date.now());console.log(JSON.stringify({provider:'Open-Meteo',validCurrentSchema:true,hasTemperature:typeof d.current.temperature_2m==='number',gridOffsetKm:gridDistance(point,d),modelValueAgeMinutes:age.minutes,stale:age.stale,hourCount:d.hourly.time.length,dayCount:d.daily.time.length}));}catch(e){console.error('Live provider probe unavailable:',e.message);process.exitCode=1;}

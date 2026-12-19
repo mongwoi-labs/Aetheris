@@ -16,3 +16,5 @@ Test startup with a network result in the wrong city, selection of the Manikchha
 Location-cache hardening: explicitly switching back to network area clears the previous selected-town cache. Air-quality freshness is shown separately. Shader smoothstep intervals are ordered for portability. Browser-level verification is still required.
 
 V0.3: validate current-field ranges, monotonic forecast times, weather-code detail, data age, display precision and grid offset. Volumetric shader uses bounded ray integration, directional lighting and shadows; actual GPU output and performance require browser evidence. Higher display precision does not establish forecast accuracy. No direct sensor or independent station comparison is claimed.
+
+V0.3 browser harness validates wrong IP override, local town persistence, coordinates, decimal unit conversion, forecast length, four actual GPU-rendered scenes and 320px width. Evidence screenshots use deterministic test data. Optional live provider probe requests the public town point, not a user's private location; it verifies schema/freshness, not meteorological accuracy against a physical thermometer.
