@@ -30,7 +30,7 @@ The free hosted provider is for noncommercial use under its terms and limits; re
 No paid services or backend required for this noncommercial release. JavaScript modules are deliberately dependency-free to keep the bundle small and maintainable; heavier 3D engines are not justified for the initial visual scene.
 
 ## Pages
-In Settings → Pages select GitHub Actions. The workflow tests and uploads the static site, then deploys on main. Published URL is expected to be https://tahdaikhhui.github.io/Aetheris/ only after a successful deployment. Roll back by reverting a release commit and rerunning the workflow. All paths are relative.
+In Settings → Pages select GitHub Actions. The workflow tests and uploads the static site, then deploys on main. Published URL is expected to be https://mongwoi-labs.github.io/Aetheris/ only after a successful deployment. Roll back by reverting a release commit and rerunning the workflow. All paths are relative.
 
 ## Quality
 See docs/QUALITY.md. The 100/100 excellence target is a goal, not a self-certified score. Real device, accessibility, provider, visual and live release checks remain required before claiming production readiness.
